@@ -1,114 +1,51 @@
 (() => {
-  if (document.getElementById("ig-ai-launcher")) return;
-
-  const labels = {
-    fa: {open:"گفت‌وگو با دستیار هوشمند", title:"دستیار هوشمند ایمان گلریز", intro:"درباره ایمان گلریز، مکتب لیمینیسم، فلسفه و هنر بپرسید.", placeholder:"پیام خود را بنویسید…", send:"ارسال", close:"بستن", busy:"در حال فکر کردن…", error:"ارتباط برقرار نشد. دوباره تلاش کنید.", note:"پاسخ‌ها با هوش مصنوعی تولید می‌شوند و ممکن است نیاز به بررسی داشته باشند."},
-    en: {open:"Chat with the AI assistant", title:"Iman Golriz · AI Assistant", intro:"Ask about Iman Golriz, Liminism, philosophy, and the arts.", placeholder:"Write your message…", send:"Send", close:"Close", busy:"Thinking…", error:"Connection failed. Please try again.", note:"AI-generated responses may need verification."},
-    ar: {open:"تحدث مع المساعد الذكي", title:"مساعد إيمان غولريز الذكي", intro:"اسأل عن إيمان غولريز والليمينيزم والفلسفة والفنون.", placeholder:"اكتب رسالتك…", send:"إرسال", close:"إغلاق", busy:"جارٍ التفكير…", error:"تعذر الاتصال. حاول مرة أخرى.", note:"الإجابات مولدة بالذكاء الاصطناعي وقد تحتاج إلى التحقق."},
-    fr: {open:"Discuter avec l’assistant IA", title:"Assistant IA · Iman Golriz", intro:"Posez vos questions sur Iman Golriz, le Liminisme, la philosophie et les arts.", placeholder:"Écrivez votre message…", send:"Envoyer", close:"Fermer", busy:"Réflexion…", error:"Connexion impossible. Réessayez.", note:"Les réponses générées par l’IA peuvent nécessiter une vérification."}
-  };
-
-  const lang = () => (labels[document.documentElement.lang] ? document.documentElement.lang : "fa");
-  const t = (key) => labels[lang()][key];
-  const style = document.createElement("style");
-  style.textContent = `
-    #ig-ai-launcher{position:fixed;z-index:1000;bottom:22px;right:22px;border:1px solid #d5bd91;background:#c6a875;color:#171512;border-radius:999px;padding:12px 18px;font:600 14px Tahoma,Arial,sans-serif;box-shadow:0 8px 28px #0007;cursor:pointer}
-    #ig-ai-panel{position:fixed;z-index:1001;bottom:82px;right:22px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100vh - 120px));display:none;flex-direction:column;background:#211f1b;color:#f4efe6;border:1px solid #8e7958;border-radius:16px;box-shadow:0 18px 60px #000b;overflow:hidden;font:14px/1.7 Tahoma,Arial,sans-serif}
-    #ig-ai-panel[aria-hidden="false"]{display:flex}
-    #ig-ai-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;background:#302b23;border-bottom:1px solid #65563e}
-    #ig-ai-head strong{font-size:14px;color:#e3c99b}
-    #ig-ai-close{border:1px solid #897654;background:transparent;color:#f4efe6;border-radius:50%;width:32px;height:32px;cursor:pointer}
-    #ig-ai-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-    .ig-ai-msg{max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border-radius:12px;background:#34312b;align-self:start}
-    .ig-ai-msg.user{background:#5a4930;align-self:end}
-    #ig-ai-form{padding:12px;border-top:1px solid #514735;display:flex;gap:8px}
-    #ig-ai-input{min-width:0;flex:1;resize:none;max-height:100px;border:1px solid #766547;border-radius:10px;background:#171613;color:#fff;padding:10px;font:14px Tahoma,Arial,sans-serif}
-    #ig-ai-send{border:0;border-radius:10px;background:#c6a875;color:#171512;padding:0 14px;font-weight:700;cursor:pointer}
-    #ig-ai-send:disabled{opacity:.55;cursor:wait}
-    #ig-ai-note{padding:0 14px 10px;color:#b9ae9b;font-size:10px}
-    @media(max-width:520px){#ig-ai-launcher{right:14px;bottom:14px}#ig-ai-panel{right:8px;bottom:72px;width:calc(100vw - 16px);height:min(68vh,590px)}}
-  `;
-  document.head.appendChild(style);
-
-  const launcher = document.createElement("button");
-  launcher.id = "ig-ai-launcher";
-  launcher.type = "button";
-  launcher.textContent = "✦ " + t("open");
-  launcher.setAttribute("aria-controls", "ig-ai-panel");
-  launcher.setAttribute("aria-expanded", "false");
-
-  const panel = document.createElement("section");
-  panel.id = "ig-ai-panel";
-  panel.setAttribute("aria-label", t("title"));
-  panel.setAttribute("aria-hidden", "true");
-  panel.innerHTML = '<div id="ig-ai-head"><strong></strong><button id="ig-ai-close" type="button" aria-label="Close">×</button></div><div id="ig-ai-messages" aria-live="polite"></div><form id="ig-ai-form"><textarea id="ig-ai-input" rows="1"></textarea><button id="ig-ai-send" type="submit"></button></form><div id="ig-ai-note"></div>';
-
-  document.body.append(launcher, panel);
-  const title = panel.querySelector("#ig-ai-head strong");
-  const close = panel.querySelector("#ig-ai-close");
-  const messagesEl = panel.querySelector("#ig-ai-messages");
-  const form = panel.querySelector("#ig-ai-form");
-  const input = panel.querySelector("#ig-ai-input");
-  const send = panel.querySelector("#ig-ai-send");
-  const note = panel.querySelector("#ig-ai-note");
-  const history = [];
-
-  function localize() {
-    title.textContent = t("title");
-    launcher.textContent = "✦ " + t("open");
-    close.setAttribute("aria-label", t("close"));
-    input.placeholder = t("placeholder");
-    send.textContent = t("send");
-    note.textContent = t("note");
-    if (!messagesEl.childElementCount) addMessage(t("intro"), "assistant");
-  }
-  function addMessage(text, role) {
-    const node = document.createElement("div");
-    node.className = "ig-ai-msg " + role;
-    node.textContent = text;
-    messagesEl.appendChild(node);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-    return node;
-  }
-  function toggle(open) {
-    panel.setAttribute("aria-hidden", String(!open));
-    launcher.setAttribute("aria-expanded", String(open));
-    if (open) input.focus();
-  }
-  launcher.addEventListener("click", () => toggle(panel.getAttribute("aria-hidden") === "true"));
-  close.addEventListener("click", () => toggle(false));
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const text = input.value.trim();
-    if (!text || send.disabled) return;
-    input.value = "";
-    addMessage(text, "user");
-    history.push({role:"user", content:text});
-    send.disabled = true;
-    send.textContent = t("busy");
-    const pending = addMessage(t("busy"), "assistant");
-    try {
-      const response = await fetch("/api/chat", {
-        method:"POST",
-        headers:{"content-type":"application/json"},
-        body:JSON.stringify({messages:history.slice(-10)})
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || t("error"));
-      pending.textContent = data.answer;
-      history.push({role:"assistant", content:data.answer});
-    } catch (error) {
-      pending.textContent = error.message || t("error");
-      history.pop();
-    } finally {
-      send.disabled = false;
-      send.textContent = t("send");
-      input.focus();
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-    }
-  });
-  document.addEventListener("languagechange", localize);
-  const observer = new MutationObserver(localize);
-  observer.observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
-  localize();
+if(document.getElementById("ig-ai-launcher"))return;
+const db={
+fa:{open:"راهنمای تعاملی",title:"راهنمای ایمان گلریز و لیمینیسم",intro:"سلام. درباره ایمان گلریز، آثار و مکتب لیمینیسم بپرسید. این راهنما بدون سرویس پولی و بر پایه اطلاعات ثبت‌شده در سایت کار می‌کند.",ph:"مثلاً لیمینیسم چیست؟",send:"ارسال",close:"بستن",note:"نسخه رایگان و محلی؛ پاسخ‌ها از دانش‌نامه محدود سایت هستند، نه هوش مصنوعی مولد نامحدود.",fallback:"برای این پرسش پاسخ دقیقی در دانش‌نامه ندارم. درباره ایمان گلریز، لیمینیسم، میان‌بودگی، کتاب‌ها، آموزش یا هستی‌شناسی ناانسان‌محور بپرسید.",items:[
+{keys:["ایمان گلریز","معرفی","کیست","بیوگرافی"],a:"ایمان گلریز هنرمند میان‌رشته‌ای، پژوهشگر هنر، نویسنده، نمایشنامه‌نویس، رمان‌نویس، کارگردان تئاتر، مدرس دانشگاه و بنیان‌گذار مکتب لیمینیسم است."},
+{keys:["لیمینیسم","مکتب"],a:"لیمینیسم نگرشی مستقل در فلسفه و هنر است که وضعیت‌های آستانه‌ای، میان‌بودگی، تعلیق و گذار میان وضعیت‌های وجودی را بررسی می‌کند. در این نگرش، وضعیت بینابینی خود می‌تواند موضوع تجربه و شناخت باشد."},
+{keys:["میان‌بودگی","بینابینی","آستانه","تعلیق","برزخ"],a:"میان‌بودگی وضعیتی است که در آن پدیده نه کاملاً در وضعیت پیشین است و نه به وضعیت بعدی رسیده است. در لیمینیسم این حالت معلق ارزش مستقل فلسفی و هنری دارد."},
+{keys:["کتاب","کتاب‌ها","تألیف"],a:"از عنوان‌های پژوهشی سایت می‌توان به «تجربه زیستی برزخ در هنرهای میان‌رشته‌ای»، «پارتیتور نامرئی، موسیقی اتمسفریک و بدن بازیگر»، «معماری تعلیق» و «نقاشی لیمینیسم» اشاره کرد."},
+{keys:["آموزش","تدریس","موسیقی","تار","سه‌تار","سلفژ","بازیگری"],a:"حوزه‌های آموزشی شامل فرم موسیقی، سلفژ، تار، سه‌تار، بازیگری، تئاتر، حرکت، بیان، بداهه‌پردازی و تحلیل اجراست."},
+{keys:["هستی‌شناسی ناانسان‌محور","ناانسان‌محور","هستی‌شناسی"],a:"هستی‌شناسی ناانسان‌محور پروژه فکری در حال توسعه ایمان گلریز است؛ دیدگاهی که مرکزیت انسان را به پرسش می‌گیرد و امکان وجود مستقل جهان از آگاهی انسان و محدودیت شناخت انسانی را بررسی می‌کند. این دیدگاه را نباید اجماع علمی تثبیت‌شده دانست."},
+{keys:["مقاله","پژوهش","نشریه"],a:"وب‌سایت به پژوهش «مبانی فلسفی مکتب لیمینیسم» منتشرشده در نشریه کتاب تئاتر، سال چهارم، شماره چهارم، زمستان ۱۴۰۴ اشاره می‌کند."}]},
+en:{open:"Interactive guide",title:"Iman Golriz & Liminism Guide",intro:"Hello. Ask about Iman Golriz, his works, and Liminism. This guide runs without a paid service using information on this website.",ph:"For example: What is Liminism?",send:"Send",close:"Close",note:"Free on-page guide. Answers use a limited site knowledge base, not an unlimited generative AI service.",fallback:"I don't have a precise answer in this knowledge base. Try Iman Golriz, Liminism, in-betweenness, books, teaching, or non-anthropocentric ontology.",items:[
+{keys:["iman golriz","biography","who is"],a:"Iman Golriz is an interdisciplinary artist, arts researcher, writer, playwright, novelist, theatre director, university instructor, and founder of Liminism."},
+{keys:["liminism","school"],a:"Liminism is an independent philosophical and artistic approach examining threshold states, in-betweenness, suspension, and transitions between existential conditions. The in-between state can itself become a subject of experience and knowledge."},
+{keys:["in-betweenness","threshold","limbo","suspension"],a:"In-betweenness describes a condition in which something is no longer fully in its previous state but has not yet reached the next. In Liminism, this suspended condition has its own philosophical and artistic significance."},
+{keys:["books","publications"],a:"Titles listed on the site include The Lived Experience of Limbo in Interdisciplinary Arts, The Invisible Score: Atmospheric Music and the Actor's Body, The Architecture of Suspension, and Liminist Painting."},
+{keys:["teaching","education","music","acting"],a:"Teaching areas include musical form, solfège, tar, setar, acting, theatre, movement, voice, improvisation, and performance analysis."},
+{keys:["non-anthropocentric ontology","ontology"],a:"Non-anthropocentric ontology is Iman Golriz's developing philosophical project. It questions human centrality and explores a world existing independently of human awareness and the limits of human knowledge. It is not established scientific consensus."}]},
+ar:{open:"الدليل التفاعلي",title:"دليل إيمان غولريز والليمينيزم",intro:"مرحباً. اسأل عن إيمان غولريز وأعماله والليمينيزم. يعمل هذا الدليل دون خدمة مدفوعة اعتماداً على معلومات الموقع.",ph:"مثلاً: ما الليمينيزم؟",send:"إرسال",close:"إغلاق",note:"دليل مجاني داخل الصفحة؛ الإجابات من قاعدة معرفية محدودة بالموقع.",fallback:"لا أملك إجابة دقيقة حالياً. اسأل عن إيمان غولريز أو الليمينيزم أو الحالة البينية أو الكتب أو التعليم.",items:[
+{keys:["إيمان غولريز","من هو","السيرة"],a:"إيمان غولريز فنان متعدد التخصصات وباحث في الفنون وكاتب ومؤلف مسرحي وروائي ومخرج مسرحي ومدرس جامعي ومؤسس الليمينيزم."},
+{keys:["الليمينيزم","ليمينيزم"],a:"الليمينيزم مدرسة فلسفية وفنية مستقلة تدرس الحالات العتبية والوجود البيني والتعليق والانتقال بين الحالات الوجودية. ويمكن أن تصبح الحالة البينية نفسها موضوعاً للتجربة والمعرفة."},
+{keys:["البينية","العتبة","التعليق","البرزخ"],a:"تشير الحالة البينية إلى وضع لا يكون فيه الشيء في حالته السابقة تماماً ولم يصل بعد إلى الحالة التالية. ويمنحها الليمينيزم أهمية فلسفية وفنية مستقلة."},
+{keys:["الكتب","كتاب"],a:"تشمل عناوين الأبحاث المذكورة في الموقع تجربة البرزخ في الفنون متعددة التخصصات، والنتيجة الموسيقية غير المرئية، وعمارة التعليق، والرسم الليمينيستي."},
+{keys:["التعليم","التدريس","الموسيقى"],a:"تشمل مجالات التدريس المذكورة الصولفيج والتار والسه‌تار والتمثيل والمسرح والحركة والصوت والارتجال وتحليل الأداء."}]},
+fr:{open:"Guide interactif",title:"Guide · Iman Golriz et le Liminisme",intro:"Bonjour. Posez vos questions sur Iman Golriz, ses œuvres et le Liminisme. Ce guide fonctionne sans service payant à partir des informations du site.",ph:"Exemple : Qu’est-ce que le Liminisme ?",send:"Envoyer",close:"Fermer",note:"Guide gratuit intégré à la page ; réponses issues d’une base de connaissances limitée.",fallback:"Je ne dispose pas d’une réponse précise. Essayez Iman Golriz, Liminisme, entre-deux, livres ou enseignement.",items:[
+{keys:["iman golriz","biographie","qui est"],a:"Iman Golriz est un artiste interdisciplinaire, chercheur en arts, écrivain, dramaturge, romancier, metteur en scène, enseignant universitaire et fondateur du Liminisme."},
+{keys:["liminisme","école"],a:"Le Liminisme est une approche philosophique et artistique indépendante qui étudie les états liminaires, l’entre-deux, la suspension et le passage entre des conditions existentielles."},
+{keys:["entre-deux","seuil","suspension","limbes"],a:"L’entre-deux désigne une situation où un phénomène n’appartient plus entièrement à son état précédent sans avoir atteint le suivant. Le Liminisme lui accorde une portée philosophique et artistique propre."},
+{keys:["livres","publications"],a:"Les titres présentés comprennent L’Expérience vécue des limbes dans les arts interdisciplinaires, La Partition invisible, L’Architecture de la suspension et la Peinture liministe."},
+{keys:["enseignement","musique","théâtre"],a:"Les domaines mentionnés comprennent la forme musicale, le solfège, le tar, le setar, le jeu d’acteur, le théâtre, le mouvement, la voix et l’improvisation."}]}
+};
+const lang=()=>db[document.documentElement.lang]?document.documentElement.lang:"fa",t=k=>db[lang()][k];
+const style=document.createElement("style");style.textContent=`
+#ig-ai-launcher{position:fixed;z-index:1000;bottom:22px;right:22px;border:1px solid #d5bd91;background:#c6a875;color:#171512;border-radius:999px;padding:12px 18px;font:600 14px Tahoma,Arial,sans-serif;box-shadow:0 8px 28px #0007;cursor:pointer}
+#ig-ai-panel{position:fixed;z-index:1001;bottom:82px;right:22px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100vh - 120px));display:none;flex-direction:column;background:#211f1b;color:#f4efe6;border:1px solid #8e7958;border-radius:16px;box-shadow:0 18px 60px #000b;overflow:hidden;font:14px/1.7 Tahoma,Arial,sans-serif}
+#ig-ai-panel[aria-hidden="false"]{display:flex}#ig-ai-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;background:#302b23;border-bottom:1px solid #65563e}#ig-ai-head strong{font-size:14px;color:#e3c99b}#ig-ai-close{border:1px solid #897654;background:transparent;color:#f4efe6;border-radius:50%;width:32px;height:32px;cursor:pointer}
+#ig-ai-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.ig-ai-msg{max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border-radius:12px;background:#34312b;align-self:start}.ig-ai-msg.user{background:#5a4930;align-self:end}
+#ig-ai-form{padding:12px;border-top:1px solid #514735;display:flex;gap:8px}#ig-ai-input{min-width:0;flex:1;resize:vertical;max-height:100px;border:1px solid #766547;border-radius:10px;background:#171613;color:#fff;padding:10px;font:14px Tahoma,Arial,sans-serif}#ig-ai-send{border:0;border-radius:10px;background:#c6a875;color:#171512;padding:0 14px;font-weight:700;cursor:pointer}#ig-ai-note{padding:0 14px 10px;color:#b9ae9b;font-size:10px}
+@media(max-width:520px){#ig-ai-launcher{right:14px;bottom:14px}#ig-ai-panel{right:8px;bottom:72px;width:calc(100vw - 16px);height:min(68vh,590px)}}`;
+document.head.appendChild(style);
+const launcher=document.createElement("button");launcher.id="ig-ai-launcher";launcher.type="button";launcher.textContent="✦ "+t("open");launcher.setAttribute("aria-controls","ig-ai-panel");launcher.setAttribute("aria-expanded","false");
+const panel=document.createElement("section");panel.id="ig-ai-panel";panel.setAttribute("aria-label",t("title"));panel.setAttribute("aria-hidden","true");panel.innerHTML='<div id="ig-ai-head"><strong></strong><button id="ig-ai-close" type="button">×</button></div><div id="ig-ai-messages" aria-live="polite"></div><form id="ig-ai-form"><textarea id="ig-ai-input" rows="1"></textarea><button id="ig-ai-send" type="submit"></button></form><div id="ig-ai-note"></div>';document.body.append(launcher,panel);
+const title=panel.querySelector("#ig-ai-head strong"),close=panel.querySelector("#ig-ai-close"),messages=panel.querySelector("#ig-ai-messages"),form=panel.querySelector("#ig-ai-form"),input=panel.querySelector("#ig-ai-input"),send=panel.querySelector("#ig-ai-send"),note=panel.querySelector("#ig-ai-note");
+function add(s,r){const e=document.createElement("div");e.className="ig-ai-msg "+r;e.textContent=s;messages.appendChild(e);messages.scrollTop=messages.scrollHeight}
+function answer(q){const x=q.toLocaleLowerCase(lang()).normalize("NFC");let best=null,score=0;for(const item of db[lang()].items){let n=0;for(const k of item.keys)if(x.includes(k.toLocaleLowerCase(lang())))n+=k.length;if(n>score){score=n;best=item}}return best?best.a:t("fallback")}
+function localize(){title.textContent=t("title");launcher.textContent="✦ "+t("open");close.setAttribute("aria-label",t("close"));input.placeholder=t("ph");send.textContent=t("send");note.textContent=t("note");if(!messages.childElementCount)add(t("intro"),"assistant")}
+function toggle(v){panel.setAttribute("aria-hidden",String(!v));launcher.setAttribute("aria-expanded",String(v));if(v)input.focus()}
+launcher.addEventListener("click",()=>toggle(panel.getAttribute("aria-hidden")==="true"));close.addEventListener("click",()=>toggle(false));
+form.addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();if(!q)return;input.value="";add(q,"user");add(answer(q),"assistant");input.focus()});
+new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});localize();
 })();
