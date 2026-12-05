@@ -64,8 +64,13 @@ export default {
       return json({ error: "Origin not allowed" }, 403);
     }
 
-    const contentLength = Number(request.headers.get("Content-Length") || 0);
-    if (contentLength > 12000) {
+    let rawBody;
+    try {
+      rawBody = await request.text();
+    } catch {
+      return json({ error: "خواندن درخواست ممکن نشد." }, 400);
+    }
+    if (new TextEncoder().encode(rawBody).byteLength > 12000) {
       return json({ error: "درخواست بیش از حد بزرگ است." }, 413);
     }
 
@@ -81,7 +86,7 @@ export default {
 
     let body;
     try {
-      body = await request.json();
+      body = JSON.parse(rawBody);
     } catch {
       return json({ error: "درخواست نامعتبر است." }, 400);
     }
