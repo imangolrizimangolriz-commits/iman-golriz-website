@@ -28,3 +28,4 @@ jobs:
       - name: Ensure no paid AI endpoint is configured
         run: |
           ! grep -E 'api/chat|env\.AI|workers-ai|openai\.com|anthropic\.com' assistant-widget.js
+
