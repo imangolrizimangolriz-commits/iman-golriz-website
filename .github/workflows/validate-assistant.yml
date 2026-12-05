@@ -1,0 +1,31 @@
+name: Validate free assistant
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - feature/liminism-ai-assistant
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check assistant JavaScript syntax
+        run: node --check assistant-widget.js
+      - name: Verify the widget is included by the website
+        run: grep -F '<script src="/assistant-widget.js" defer></script>' index.html
+      - name: Ensure no paid AI endpoint is configured
+        run: |
+          ! grep -E 'api/chat|env\.AI|workers-ai|openai\.com|anthropic\.com' assistant-widget.js
+
