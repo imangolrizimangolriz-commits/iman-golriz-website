@@ -417,8 +417,10 @@ function setLanguage(language){
  document.querySelectorAll('.links a[data-fa]').forEach(a=>{
    const label={fa:a.dataset.fa,en:a.dataset.en,ar:a.dataset.ar,fr:a.dataset.fr}[language];
    a.textContent=label;
-   const key=a.dataset.en;
-   a.href='#'+(data.targets[key]||'about');
+   if(a.getAttribute('href') && a.getAttribute('href').startsWith('#')){
+     const key=a.dataset.en;
+     a.href='#'+(data.targets[key]||'about');
+   }
  });
  document.title=data.title;
  const desc=document.querySelector('meta[name="description"]');
