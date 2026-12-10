@@ -33,7 +33,7 @@
   "jobTitle": ["Interdisciplinary Artist", "Arts Researcher", "Writer", "Playwright", "Theatre Director", "University Instructor"],
   "description": "Interdisciplinary artist, arts researcher, writer and founder of Liminism, an independent philosophical and artistic school.",
   "sameAs": ["https://www.instagram.com/imangolriz/"],
-  "knowsLanguage": ["Persian", "English", "Arabic", "French", "Spanish", "Russian", "German"],
+  "knowsLanguage": ["Persian", "English", "Arabic", "French", "Spanish", "Russian", "German", "Azerbaijani", "Turkish", "Georgian", "Armenian", "Swedish"],
   "knowsAbout": ["Liminism", "Philosophy of art", "Interdisciplinary arts", "Theatre", "Acting", "Theatre direction", "Music", "Painting", "Cinema", "Dramaturgy", "Literature"]
 }
 </script>
@@ -114,7 +114,7 @@ body{
  <nav class="links" aria-label="Primary navigation">
  <a href="#about" data-fa="معرفی" data-en="Biography" data-ar="السيرة" data-fr="Biographie" data-es="Biografía" data-ru="Биография" data-de="Biografie">معرفی</a><a href="#liminism" data-fa="لیمینیسم" data-en="Liminism" data-ar="الليمينيزم" data-fr="Liminisme" data-es="Liminismo" data-ru="Лиминизм" data-de="Liminismus">لیمینیسم</a><a href="#books" data-fa="کتاب‌ها" data-en="Books" data-ar="الكتب" data-fr="Livres" data-es="Libros" data-ru="Книги" data-de="Bücher">کتاب‌ها</a><a href="#teaching" data-fa="تدریس" data-en="Teaching" data-ar="التدريس" data-fr="Enseignement" data-es="Docencia" data-ru="Преподавание" data-de="Lehre">تدریس</a><a href="#works" data-fa="آثار" data-en="Works" data-ar="الأعمال" data-fr="Œuvres" data-es="Obras" data-ru="Работы" data-de="Werke">آثار</a><a href="#research" data-fa="پژوهش" data-en="Research" data-ar="البحوث" data-fr="Recherche" data-es="Investigación" data-ru="Исследования" data-de="Forschung">پژوهش</a><a href="/iman-golriz/" data-fa="زندگی‌نامه کامل" data-en="Full biography" data-ar="السيرة الكاملة" data-fr="Biographie complète" data-es="Biografía completa" data-ru="Полная биография" data-de="Vollständige Biografie">زندگی‌نامه کامل</a><a href="/liminism/" data-fa="صفحه لیمینیسم" data-en="Liminism page" data-ar="صفحة الليمينيزم" data-fr="Page Liminisme" data-es="Página del Liminismo" data-ru="Страница о Лиминизме" data-de="Liminismus-Seite">صفحه لیمینیسم</a>
  </nav>
- <select id="langSelect" aria-label="انتخاب زبان" title="Language"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="it">Italiano</option></select>
+ <select id="langSelect" aria-label="انتخاب زبان" title="Language"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="it">Italiano</option><option value="az">Azərbaycanca</option><option value="tr">Türkçe</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="sv">Svenska</option></select>
 </div></header>
 <main>
 <div class="lang-fa" lang="fa">
@@ -445,6 +445,11 @@ body{
 <script>
 const languageSelect=document.getElementById('langSelect');
 const languageData={
+ az:{dir:'ltr',title:'Iman Golriz | Liminism',description:'İman Golrizin rəsmi saytı və Liminizm məktəbi',targets:{Biography:'about-en',Liminism:'liminism-en',Books:'books-en',Teaching:'teaching-en',Works:'works-en',Research:'research-en'}},
+ tr:{dir:'ltr',title:'Iman Golriz | Liminism',description:'İman Golriz’in resmî sitesi ve Liminizm okulu',targets:{Biography:'about-en',Liminism:'liminism-en',Books:'books-en',Teaching:'teaching-en',Works:'works-en',Research:'research-en'}},
+ ka:{dir:'ltr',title:'Iman Golriz | Liminism',description:'იმან გოლრიზის ოფიციალური ვებგვერდი და ლიმინიზმის სკოლა',targets:{Biography:'about-en',Liminism:'liminism-en',Books:'books-en',Teaching:'teaching-en',Works:'works-en',Research:'research-en'}},
+ hy:{dir:'ltr',title:'Iman Golriz | Liminism',description:'Իման Գոլրիզի պաշտոնական կայքը և Լիմինիզմի դպրոցը',targets:{Biography:'about-en',Liminism:'liminism-en',Books:'books-en',Teaching:'teaching-en',Works:'works-en',Research:'research-en'}},
+ sv:{dir:'ltr',title:'Iman Golriz | Liminism',description:'Iman Golriz officiella webbplats och Liminismens skola',targets:{Biography:'about-en',Liminism:'liminism-en',Books:'books-en',Teaching:'teaching-en',Works:'works-en',Research:'research-en'}},
  zh:{dir:'ltr',title:'Iman Golriz | Liminism',description:'伊曼·戈尔里兹官方网站：跨学科艺术家、艺术研究者、作家及利米尼主义创始人。',targets:{Biography:'about-zh',Liminism:'liminism-zh',Books:'books-zh',Teaching:'teaching-zh',Works:'works-zh',Research:'research-zh'}},
  ko:{dir:'ltr',title:'이만 골리즈 | 리미니즘',description:'이만 골리즈 공식 웹사이트: 학제간 예술가, 예술 연구자, 작가이자 리미니즘 창시자.',targets:{Biography:'about-ko',Liminism:'liminism-ko',Books:'books-ko',Teaching:'teaching-ko',Works:'works-ko',Research:'research-ko'}},
  ja:{dir:'ltr',title:'イマン・ゴルリズ | リミニズム',description:'イマン・ゴルリズ公式サイト。学際的なアーティスト、芸術研究者、作家、リミニズム創始者。',targets:{Biography:'about-ja',Liminism:'liminism-ja',Books:'books-ja',Teaching:'teaching-ja',Works:'works-ja',Research:'research-ja'}},
@@ -460,13 +465,13 @@ const languageData={
 };
 function setLanguage(language){
  const data=languageData[language]||languageData.fa;
- document.body.classList.remove('en','ar','fr','es','ru','de','zh','ko','ja','it');
- if(language!=='fa') document.body.classList.add(language);
+ document.body.classList.remove('en','ar','fr','es','ru','de','zh','ko','ja','it','az','tr','ka','hy','sv');
+ if(language!=='fa') document.body.classList.add(['az','tr','ka','hy','sv'].includes(language)?'en':language);
  document.documentElement.lang=language;
  document.documentElement.dir=data.dir;
  languageSelect.value=language;
  document.querySelectorAll('.links a[data-fa]').forEach(a=>{
-   const label={fa:a.dataset.fa,en:a.dataset.en,ar:a.dataset.ar,fr:a.dataset.fr,es:a.dataset.es,ru:a.dataset.ru,de:a.dataset.de,zh:({Biography:'个人简介',Liminism:'利米尼主义',Books:'著作',Teaching:'教学',Works:'作品',Research:'研究'}[a.dataset.en]||a.dataset.en),ko:({Biography:'약력',Liminism:'리미니즘',Books:'저서',Teaching:'교육',Works:'작품',Research:'연구'}[a.dataset.en]||a.dataset.en),ja:({Biography:'略歴',Liminism:'リミニズム',Books:'著作',Teaching:'教育',Works:'作品',Research:'研究'}[a.dataset.en]||a.dataset.en),it:({Biography:'Biografia',Liminism:'Liminismo',Books:'Libri',Teaching:'Insegnamento',Works:'Opere',Research:'Ricerca'}[a.dataset.en]||a.dataset.en)}[language];
+   const label={fa:a.dataset.fa,en:a.dataset.en,ar:a.dataset.ar,fr:a.dataset.fr,es:a.dataset.es,ru:a.dataset.ru,de:a.dataset.de,zh:({Biography:'个人简介',Liminism:'利米尼主义',Books:'著作',Teaching:'教学',Works:'作品',Research:'研究'}[a.dataset.en]||a.dataset.en),ko:({Biography:'약력',Liminism:'리미니즘',Books:'저서',Teaching:'교육',Works:'작품',Research:'연구'}[a.dataset.en]||a.dataset.en),ja:({Biography:'略歴',Liminism:'リミニズム',Books:'著作',Teaching:'教育',Works:'作品',Research:'研究'}[a.dataset.en]||a.dataset.en),it:({Biography:'Biografia',Liminism:'Liminismo',Books:'Libri',Teaching:'Insegnamento',Works:'Opere',Research:'Ricerca'}[a.dataset.en]||a.dataset.en),az:({Biography:'Bioqrafiya',Liminism:'Liminizm',Books:'Kitablar',Teaching:'Tədris',Works:'Əsərlər',Research:'Tədqiqat'}[a.dataset.en]||a.dataset.en),tr:({Biography:'Biyografi',Liminism:'Liminizm',Books:'Kitaplar',Teaching:'Eğitim',Works:'Eserler',Research:'Araştırma'}[a.dataset.en]||a.dataset.en),ka:({Biography:'ბიოგრაფია',Liminism:'ლიმინიზმი',Books:'წიგნები',Teaching:'სწავლება',Works:'ნამუშევრები',Research:'კვლევა'}[a.dataset.en]||a.dataset.en),hy:({Biography:'Կենսագրություն',Liminism:'Լիմինիզմ',Books:'Գրքեր',Teaching:'Դասավանդում',Works:'Աշխատանքներ',Research:'Հետազոտություն'}[a.dataset.en]||a.dataset.en),sv:({Biography:'Biografi',Liminism:'Liminism',Books:'Böcker',Teaching:'Undervisning',Works:'Verk',Research:'Forskning'}[a.dataset.en]||a.dataset.en)}[language];
    a.textContent=label;
    if(a.getAttribute('href') && a.getAttribute('href').startsWith('#')){
      const key=a.dataset.en;
@@ -487,7 +492,8 @@ function setLanguage(language){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 languageSelect.addEventListener('change',()=>setLanguage(languageSelect.value));
-setLanguage('en');
+const requestedLanguage=new URLSearchParams(location.search).get('lang');
+setLanguage(languageData[requestedLanguage]?requestedLanguage:'en');
 </script>
 <script src="/assistant-widget.js" defer></script>
 </body></html>
