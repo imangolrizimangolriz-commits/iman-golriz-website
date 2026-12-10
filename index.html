@@ -445,10 +445,10 @@ body{
 <script>
 const languageSelect=document.getElementById('langSelect');
 const languageData={
- zh:{dir:'ltr',title:'Iman Golriz | Liminism',description:'伊曼·戈尔里兹官方网站：跨学科艺术家、艺术研究者、作家及利米尼主义创始人。',targets:{Biography:'about-en',Liminism:'liminism-en',Books:'books-en',Teaching:'teaching-en',Works:'works-en',Research:'research-en'}},
- ko:{dir:'ltr',title:'이만 골리즈 | 리미니즘',description:'이만 골리즈 공식 웹사이트: 학제간 예술가, 예술 연구자, 작가이자 리미니즘 창시자.',targets:{Biography:'about-en',Liminism:'liminism-en',Books:'books-en',Teaching:'teaching-en',Works:'works-en',Research:'research-en'}},
- ja:{dir:'ltr',title:'イマン・ゴルリズ | リミニズム',description:'イマン・ゴルリズ公式サイト。学際的なアーティスト、芸術研究者、作家、リミニズム創始者。',targets:{Biography:'about-en',Liminism:'liminism-en',Books:'books-en',Teaching:'teaching-en',Works:'works-en',Research:'research-en'}},
- it:{dir:'ltr',title:'Iman Golriz | Liminismo',description:'Sito ufficiale di Iman Golriz: artista interdisciplinare, ricercatore, scrittore e fondatore del Liminismo.',targets:{Biography:'about-en',Liminism:'liminism-en',Books:'books-en',Teaching:'teaching-en',Works:'works-en',Research:'research-en'}},
+ zh:{dir:'ltr',title:'Iman Golriz | Liminism',description:'伊曼·戈尔里兹官方网站：跨学科艺术家、艺术研究者、作家及利米尼主义创始人。',targets:{Biography:'about-zh',Liminism:'liminism-zh',Books:'books-zh',Teaching:'teaching-zh',Works:'works-zh',Research:'research-zh'}},
+ ko:{dir:'ltr',title:'이만 골리즈 | 리미니즘',description:'이만 골리즈 공식 웹사이트: 학제간 예술가, 예술 연구자, 작가이자 리미니즘 창시자.',targets:{Biography:'about-ko',Liminism:'liminism-ko',Books:'books-ko',Teaching:'teaching-ko',Works:'works-ko',Research:'research-ko'}},
+ ja:{dir:'ltr',title:'イマン・ゴルリズ | リミニズム',description:'イマン・ゴルリズ公式サイト。学際的なアーティスト、芸術研究者、作家、リミニズム創始者。',targets:{Biography:'about-ja',Liminism:'liminism-ja',Books:'books-ja',Teaching:'teaching-ja',Works:'works-ja',Research:'research-ja'}},
+ it:{dir:'ltr',title:'Iman Golriz | Liminismo',description:'Sito ufficiale di Iman Golriz: artista interdisciplinare, ricercatore, scrittore e fondatore del Liminismo.',targets:{Biography:'about-it',Liminism:'liminism-it',Books:'books-it',Teaching:'teaching-it',Works:'works-it',Research:'research-it'}},
  es:{dir:'ltr',title:"Iman Golriz | Artista e investigador, fundador del Liminismo",description:"Sitio oficial de Iman Golriz: artista interdisciplinar, investigador, escritor, docente universitario y fundador del Liminismo.",targets:{Biography:'about-es',Liminism:'liminism-es',Books:'books-es',Teaching:'teaching-es',Works:'works-es',Research:'research-es'}},
  ru:{dir:'ltr',title:"Иман Голриз | Художник, исследователь и основатель Лиминизма",description:"Официальный сайт Имана Голриза: художник, исследователь междисциплинарного искусства, писатель и основатель Лиминизма.",targets:{Biography:'about-ru',Liminism:'liminism-ru',Books:'books-ru',Teaching:'teaching-ru',Works:'works-ru',Research:'research-ru'}},
  de:{dir:'ltr',title:"Iman Golriz | Künstler, Forscher und Gründer des Liminismus",description:"Offizielle Website von Iman Golriz: interdisziplinärer Künstler und Forscher, Autor, Universitätsdozent und Gründer des Liminismus.",targets:{Biography:'about-de',Liminism:'liminism-de',Books:'books-de',Teaching:'teaching-de',Works:'works-de',Research:'research-de'}},
@@ -461,12 +461,12 @@ const languageData={
 function setLanguage(language){
  const data=languageData[language]||languageData.fa;
  document.body.classList.remove('en','ar','fr','es','ru','de','zh','ko','ja','it');
- if(language!=='fa') document.body.classList.add(['zh','ko','ja','it'].includes(language)?'en':language);
+ if(language!=='fa') document.body.classList.add(language);
  document.documentElement.lang=language;
  document.documentElement.dir=data.dir;
  languageSelect.value=language;
  document.querySelectorAll('.links a[data-fa]').forEach(a=>{
-   const label={fa:a.dataset.fa,en:a.dataset.en,ar:a.dataset.ar,fr:a.dataset.fr,es:a.dataset.es,ru:a.dataset.ru,de:a.dataset.de,zh:a.dataset.en,ko:a.dataset.en,ja:a.dataset.en,it:a.dataset.en}[language];
+   const label={fa:a.dataset.fa,en:a.dataset.en,ar:a.dataset.ar,fr:a.dataset.fr,es:a.dataset.es,ru:a.dataset.ru,de:a.dataset.de,zh:({Biography:'个人简介',Liminism:'利米尼主义',Books:'著作',Teaching:'教学',Works:'作品',Research:'研究'}[a.dataset.en]||a.dataset.en),ko:({Biography:'약력',Liminism:'리미니즘',Books:'저서',Teaching:'교육',Works:'작품',Research:'연구'}[a.dataset.en]||a.dataset.en),ja:({Biography:'略歴',Liminism:'リミニズム',Books:'著作',Teaching:'教育',Works:'作品',Research:'研究'}[a.dataset.en]||a.dataset.en),it:({Biography:'Biografia',Liminism:'Liminismo',Books:'Libri',Teaching:'Insegnamento',Works:'Opere',Research:'Ricerca'}[a.dataset.en]||a.dataset.en)}[language];
    a.textContent=label;
    if(a.getAttribute('href') && a.getAttribute('href').startsWith('#')){
      const key=a.dataset.en;
