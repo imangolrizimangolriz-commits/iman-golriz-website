@@ -486,6 +486,11 @@ function setLanguage(language){
      a.href='#'+(data.targets[key]||'about');
    }
  });
+ document.querySelectorAll('a[href^="/"]').forEach(a=>{
+   const href=a.getAttribute('href');
+   if(!href || href.startsWith('/?lang=')) return;
+   try{const u=new URL(href,location.origin);u.searchParams.set('lang',language);a.setAttribute('href',u.pathname+u.search+u.hash);}catch(e){}
+ });
  document.title=data.title;
  const desc=document.querySelector('meta[name="description"]');
  if(desc) desc.content=data.description;
