@@ -383,54 +383,54 @@ body.fa .content-fa,body.en .content-en,body.ar .content-ar,body.fr .content-fr,
 (function(){
   const languages=["fa","en","ar","fr","es","ru","de","zh","ko","ja","it","az","tr","ka","hy","sv"];
   const params=new URLSearchParams(window.location.search);
-  const requested=(params.get('lang')||'en').toLowerCase();
-  const active=languages.includes(requested)?requested:'en';
-  const selector=languages.map(code=>'.content-'+code).join(',');
+  const requested=(params.get("lang")||"en").toLowerCase();
+  const active=languages.includes(requested)?requested:"en";
+  const titles={
+    fa:"مکتب لیمینیسم چیست؟ مبانی و مفاهیم بنیادین | ایمان گلریز",
+    ar:"ما هي مدرسة الليمينيزم؟ الأسس والمفاهيم | إيمان غولريز",
+    fr:"Qu’est-ce que le Liminisme ? Fondements et concepts | Iman Golriz",
+    en:"What Is Liminism? Foundations and Key Concepts | Iman Golriz",
+    es:"¿Qué es el Liminismo? Fundamentos y conceptos clave | Iman Golriz",
+    ru:"Что такое лиминизм? Основы и ключевые понятия | Иман Голриз",
+    de:"Was ist Liminismus? Grundlagen und zentrale Begriffe | Iman Golriz",
+    zh:"什么是利米尼主义？基础与核心概念 | 伊曼·戈尔里兹",
+    ko:"리미니즘이란? 기초와 핵심 개념 | 이만 골리즈",
+    ja:"リミニズムとは何か？基礎と主要概念 | イマン・ゴルリズ",
+    it:"Che cos’è il Liminismo? Fondamenti e concetti | Iman Golriz",
+    az:"Liminizm nədir? | İman Golriz",
+    tr:"Liminizm nedir? | İman Golriz",
+    ka:"რა არის ლიმინიზმი? | იმან გოლრიზი",
+    hy:"Ի՞նչ է Լիմինիզմը։ | Իման Գոլրիզ",
+    sv:"Vad är Liminism? | Iman Golriz"
+  };
   document.documentElement.lang=active;
-  document.documentElement.dir=active==='fa'?'rtl':'ltr';
+  document.documentElement.dir=(active==="fa"||active==="ar")?"rtl":"ltr";
   document.body.classList.remove(...languages);
   document.body.classList.add(active);
+  document.title=titles[active]||titles.en;
+  const selector=languages.map(code=>".content-"+code).join(",");
   document.querySelectorAll(selector).forEach(function(section){
-    const show=section.classList.contains('content-'+active);
+    const show=section.classList.contains("content-"+active);
     section.hidden=!show;
-    section.style.setProperty('display',show?'block':'none','important');
-    section.setAttribute('aria-hidden',show?'false':'true');
+    section.style.setProperty("display",show?"block":"none","important");
+    section.setAttribute("aria-hidden",show?"false":"true");
   });
-  document.querySelectorAll('.language-bar a').forEach(function(link){
-    const code=new URL(link.href,window.location.href).searchParams.get('lang');
+  document.querySelectorAll(".language-bar a").forEach(function(link){
+    const code=new URL(link.href,window.location.href).searchParams.get("lang");
     if(code===active){
-      link.setAttribute('aria-current','page');
-      link.classList.add('active-language');
+      link.setAttribute("aria-current","page");
+      link.classList.add("active-language");
     }else{
-      link.removeAttribute('aria-current');
-      link.classList.remove('active-language');
+      link.removeAttribute("aria-current");
+      link.classList.remove("active-language");
     }
   });
-  const titles={
-    fa:'مکتب لیمینیسم چیست؟ مبانی و مفاهیم بنیادین | ایمان گلریز',
-    ar:'ما هي مدرسة الليمينيزم؟ الأسس والمفاهيم | إيمان غولريز',
-    fr:'Qu’est-ce que le Liminisme ? Fondements et concepts | Iman Golriz',
-    en:'What Is Liminism? Foundations and Key Concepts | Iman Golriz',
-    es:'¿Qué es el Liminismo? Fundamentos y conceptos clave | Iman Golriz',
-    ru:'Что такое лиминизм? Основы и ключевые понятия | Иман Голриз',
-    de:'Was ist Liminismus? Grundlagen und zentrale Begriffe | Iman Golriz',
-    zh:'什么是利米尼主义？基础与核心概念 | 伊曼·戈尔里兹',
-    ko:'리미니즘이란? 기초와 핵심 개념 | 이만 골리즈',
-    ja:'リミニズムとは何か？基礎と主要概念 | イマン・ゴルリズ',
-    it:'Che cos’è il Liminismo? Fondamenti e concetti | Iman Golriz',
-    az:'Liminizm nədir? | İman Golriz',
-    tr:'Liminizm nedir? | İman Golriz',
-    ka:'რა არის ლიმინიზმი? | იმან გოლრიზი',
-    hy:'Ի՞նչ է Լիմինիզմը։ | Իման Գոլրիզ',
-    sv:'Vad är Liminism? | Iman Golriz'
-  };
-  document.title=titles[active]||titles.en;
   document.querySelectorAll('a[href^="/"]').forEach(function(link){
-    const href=link.getAttribute('href');
-    if(!href||href.startsWith('/?lang=')) return;
+    const href=link.getAttribute("href");
+    if(!href||href.startsWith("/?lang="))return;
     const url=new URL(href,window.location.origin);
-    url.searchParams.set('lang',active);
-    link.setAttribute('href',url.pathname+url.search+url.hash);
+    url.searchParams.set("lang",active);
+    link.setAttribute("href",url.pathname+url.search+url.hash);
   });
 })();
 </script></body>
