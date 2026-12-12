@@ -486,12 +486,16 @@ const languageData={
  fr:{dir:'ltr',title:'Iman Golriz | Artiste, chercheur et fondateur du Liminisme',description:'Site officiel d’Iman Golriz : artiste et chercheur en arts interdisciplinaires, auteur et fondateur du Liminisme.',targets:{Biography:'about-fr',Liminism:'liminism-fr',Books:'books-fr',Teaching:'teaching-fr',Works:'works-fr',Research:'research-fr'}}
 };
 function setLanguage(language){
- const data=languageData[language]||languageData.fa;
- document.body.classList.remove('en','ar','fr','es','ru','de','zh','ko','ja','it','az','tr','ka','hy','sv');
- if(language!=='fa') document.body.classList.add(language);
+ language=languageData[language]?language:'en';
+ const data=languageData[language];
+ document.body.classList.remove('fa','en','ar','fr','es','ru','de','zh','ko','ja','it','az','tr','ka','hy','sv');
+ document.body.classList.add(language);
  document.documentElement.lang=language;
  document.documentElement.dir=data.dir;
  languageSelect.value=language;
+ const currentUrl=new URL(window.location.href);
+ currentUrl.searchParams.set('lang',language);
+ window.history.replaceState({},'',currentUrl.pathname+currentUrl.search+currentUrl.hash);
  document.querySelectorAll('.links a[data-fa]').forEach(a=>{
    const label={fa:a.dataset.fa,en:a.dataset.en,ar:a.dataset.ar,fr:a.dataset.fr,es:a.dataset.es,ru:a.dataset.ru,de:a.dataset.de,zh:({Biography:'个人简介',Liminism:'利米尼主义',Books:'著作',Teaching:'教学',Works:'作品',Research:'研究'}[a.dataset.en]||a.dataset.en),ko:({Biography:'약력',Liminism:'리미니즘',Books:'저서',Teaching:'교육',Works:'작품',Research:'연구'}[a.dataset.en]||a.dataset.en),ja:({Biography:'略歴',Liminism:'リミニズム',Books:'著作',Teaching:'教育',Works:'作品',Research:'研究'}[a.dataset.en]||a.dataset.en),it:({Biography:'Biografia',Liminism:'Liminismo',Books:'Libri',Teaching:'Insegnamento',Works:'Opere',Research:'Ricerca'}[a.dataset.en]||a.dataset.en),az:({Biography:'Bioqrafiya',Liminism:'Liminizm',Books:'Kitablar',Teaching:'Tədris',Works:'Əsərlər',Research:'Tədqiqat'}[a.dataset.en]||a.dataset.en),tr:({Biography:'Biyografi',Liminism:'Liminizm',Books:'Kitaplar',Teaching:'Eğitim',Works:'Eserler',Research:'Araştırma'}[a.dataset.en]||a.dataset.en),ka:({Biography:'ბიოგრაფია',Liminism:'ლიმინიზმი',Books:'წიგნები',Teaching:'სწავლება',Works:'ნამუშევრები',Research:'კვლევა'}[a.dataset.en]||a.dataset.en),hy:({Biography:'Կենսագրություն',Liminism:'Լիմինիզմ',Books:'Գրքեր',Teaching:'Դասավանդում',Works:'Աշխատանքներ',Research:'Հետազոտություն'}[a.dataset.en]||a.dataset.en),sv:({Biography:'Biografi',Liminism:'Liminism',Books:'Böcker',Teaching:'Undervisning',Works:'Verk',Research:'Forskning'}[a.dataset.en]||a.dataset.en)}[language];
    const extraLabels={
@@ -513,7 +517,7 @@ function setLanguage(language){
  });
  document.querySelectorAll('a[href^="/"]').forEach(a=>{
    const href=a.getAttribute('href');
-   if(!href || href.startsWith('/?lang=')) return;
+   if(!href) return;
    try{const u=new URL(href,location.origin);u.searchParams.set('lang',language);a.setAttribute('href',u.pathname+u.search+u.hash);}catch(e){}
  });
  document.title=data.title;
