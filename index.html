@@ -104,6 +104,10 @@ body{
 
 .publication-poster{margin:26px 0 34px;text-align:center}.publication-poster img{display:block;width:min(100%,900px);height:auto;max-height:none;object-fit:contain;margin:0 auto;border:1px solid rgba(218,204,177,.34);border-radius:12px;box-shadow:0 18px 48px rgba(0,0,0,.38)}
 @media(max-width:720px){.publication-poster{margin:20px 0 26px}.publication-poster img{width:100%;border-radius:8px}}
+
+/* Deterministic language visibility: never fall back to Persian by default. */
+.lang-fa,.lang-en,.lang-ar,.lang-fr,.lang-es,.lang-ru,.lang-de,.lang-zh,.lang-ko,.lang-ja,.lang-it,.lang-az,.lang-tr,.lang-ka,.lang-hy,.lang-sv{display:none!important}
+body.fa .lang-fa,body.en .lang-en,body.ar .lang-ar,body.fr .lang-fr,body.es .lang-es,body.ru .lang-ru,body.de .lang-de,body.zh .lang-zh,body.ko .lang-ko,body.ja .lang-ja,body.it .lang-it,body.az .lang-az,body.tr .lang-tr,body.ka .lang-ka,body.hy .lang-hy,body.sv .lang-sv{display:block!important}
 </style>
 
 
