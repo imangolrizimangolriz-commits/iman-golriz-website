@@ -51,7 +51,7 @@ fr:{open:"Guide interactif",title:"Guide · Iman Golriz et le Liminisme",intro:"
 {keys:["roman","seuil","romans"],a:"Le roman présenté comme publié sur le site est « Seuil » (Atasht). Les œuvres annoncées comme à paraître comprennent « Le Troisième Coup », « Sept chambres », « Le Dernier Choix » et « Ce que je n’ai pas encore créé »."},
 {keys:["présence et absence","liberté","choix","identité"],a:"Le Liminisme examine la présence et l’absence, le choix, la conscience, la liberté, l’amour, la solitude, l’art et l’identité en relation avec les états liminaires et l’expérience vécue."}]}
 };
-const lang=()=>db[document.documentElement.lang]?document.documentElement.lang:"fa",t=k=>db[lang()][k];
+const lang=()=>{const code=(document.documentElement.lang||document.body.className||"en").toLowerCase();return db[code]?code:"en"},t=k=>db[lang()][k];
 const style=document.createElement("style");style.textContent=`
 #ig-ai-launcher{position:fixed;z-index:1000;bottom:22px;right:22px;border:1px solid #d5bd91;background:#c6a875;color:#171512;border-radius:999px;padding:12px 18px;font:600 14px Tahoma,Arial,sans-serif;box-shadow:0 8px 28px #0007;cursor:pointer}
 #ig-ai-panel{position:fixed;z-index:1001;bottom:82px;right:22px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100vh - 120px));display:none;flex-direction:column;background:#211f1b;color:#f4efe6;border:1px solid #8e7958;border-radius:16px;box-shadow:0 18px 60px #000b;overflow:hidden;font:14px/1.7 Tahoma,Arial,sans-serif}
