@@ -3,6 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var supported = ['fa','en','ar','fr','es','ru','de','zh','ko','ja','it','az','tr','ka','hy','sv'];
+  var requested = new URLSearchParams(window.location.search).get('lang');
+  var saved = '';
+  try { saved = window.localStorage.getItem('imanGolrizLanguage') || ''; } catch (error) {}
+  var requestedCode = String(requested || '').toLowerCase();
+  var savedCode = String(saved || '').toLowerCase();
+  var language = supported.indexOf(requestedCode) >= 0
+    ? requestedCode
+    : (supported.indexOf(savedCode) >= 0 ? savedCode : 'en');
+  window.__imanInitialLanguage = language;
+  document.documentElement.lang = language;
+  document.documentElement.dir = (language === 'fa' || language === 'ar') ? 'rtl' : 'ltr';
+})();
+</script>
 <title>ایمان گلریز | هنرمند، پژوهشگر و بنیان‌گذار لیمینیسم</title>
 <meta name="description" content="زندگی‌نامه حرفه‌ای ایمان گلریز؛ هنرمند میان‌رشته‌ای، پژوهشگر هنر، نویسنده، نمایشنامه‌نویس، مدرس دانشگاه، کارگردان تئاتر و بنیان‌گذار مکتب لیمینیسم.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -19,13 +35,13 @@
 </script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#292722;color:#eee9df;font:17px/2.1 Tahoma,Arial,sans-serif;background-image:radial-gradient(ellipse at 20% 10%,#a28b6229,transparent 42%),linear-gradient(135deg,#3b372f,#171615)}main{max-width:900px;width:92%;margin:48px auto 80px}header,footer{max-width:900px;width:92%;margin:auto;padding:20px 0;border-bottom:1px solid #75664c}a{color:#d5b987;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{color:#d5b987;letter-spacing:2px;font:13px Georgia,serif}h1{font-size:clamp(30px,6vw,48px);line-height:1.45;margin:12px 0 20px}h2{font-size:24px;color:#e0c99e;margin-top:38px}.lead{font-size:20px;color:#d4cbbb}.panel{background:#ffffff0b;border:1px solid #8e795844;border-radius:14px;padding:20px;margin:24px 0}.links{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}li{margin:7px 0}
-.language-bar{max-width:900px;width:92%;margin:12px auto 0;display:flex;gap:18px;justify-content:flex-end;font:14px Arial,sans-serif}.language-bar a{color:#d5b987}.language-bar{flex-wrap:wrap;gap:12px}.language-bar{flex-wrap:wrap;gap:12px}.language-bar{flex-wrap:wrap;gap:12px}.content-en,.content-es,.content-ru,.content-de{display:none}body.en .content-fa,body.es .content-fa,body.ru .content-fa,body.de .content-fa{display:none}body.en .content-en,body.es .content-es,body.ru .content-ru,body.de .content-de{display:block}body.en,body.es,body.ru,body.de{direction:ltr;font-family:Arial,sans-serif}body.en main,body.es main,body.ru main,body.de main{text-align:left}body.en .links,body.es .links,body.ru .links,body.de .links{direction:ltr}
+.content-en,.content-es,.content-ru,.content-de{display:none}body.en .content-fa,body.es .content-fa,body.ru .content-fa,body.de .content-fa{display:none}body.en .content-en,body.es .content-es,body.ru .content-ru,body.de .content-de{display:block}body.en,body.es,body.ru,body.de{direction:ltr;font-family:Arial,sans-serif}body.en main,body.es main,body.ru main,body.de main{text-align:left}body.en .links,body.es .links,body.ru .links,body.de .links{direction:ltr}
 /* Consistent language visibility on the biography page */
 .content-fa,.content-en,.content-es,.content-ru,.content-de,.content-fr,.content-ar,.content-zh,.content-ko,.content-ja,.content-it,.content-az,.content-tr,.content-ka,.content-hy,.content-sv{display:none!important}
 body.fa .content-fa,body.en .content-en,body.es .content-es,body.ru .content-ru,body.de .content-de,body.fr .content-fr,body.ar .content-ar,body.zh .content-zh,body.ko .content-ko,body.ja .content-ja,body.it .content-it,body.az .content-az,body.tr .content-tr,body.ka .content-ka,body.hy .content-hy,body.sv .content-sv{display:block!important}
 </style>
 </head>
-<body class="en"><div class="content-fa">
+<body class="en"><script>document.body.className = window.__imanInitialLanguage || "en";</script><div class="content-fa">
 <header><nav class="links"><a href="/">صفحه اصلی</a><a href="/liminism/">مکتب لیمینیسم</a><a href="/#books">کتاب‌ها</a><a href="/#research">پژوهش‌ها</a></nav></header>
 <main>
 <div class="eyebrow">IMAN GOLRIZ · ART · RESEARCH · THEATRE</div>
