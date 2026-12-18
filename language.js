@@ -5,6 +5,24 @@
   const LANGUAGES = ['fa','en','ar','fr','es','ru','de','zh','ko','ja','it','az','tr','ka','hy','sv'];
   const STORAGE_KEY = 'imanGolrizLanguage';
   const RTL = new Set(['fa', 'ar']);
+  const LIMINISM_TITLES = {
+    fa: "مکتب لیمینیسم چیست؟ مبانی و مفاهیم بنیادین | ایمان گلریز",
+    ar: "ما هي مدرسة الليمينيزم؟ الأسس والمفاهيم | إيمان غولريز",
+    fr: "Qu’est-ce que le Liminisme ? Fondements et concepts | Iman Golriz",
+    en: "What Is Liminism? Foundations and Key Concepts | Iman Golriz",
+    es: "¿Qué es el Liminismo? Fundamentos y conceptos clave | Iman Golriz",
+    ru: "Что такое лиминизм? Основы и ключевые понятия | Иман Голриз",
+    de: "Was ist Liminismus? Grundlagen und zentrale Begriffe | Iman Golriz",
+    zh: "什么是利米尼主义？基础与核心概念 | 伊曼·戈尔里兹",
+    ko: "리미니즘이란? 기초와 핵심 개념 | 이만 골리즈",
+    ja: "リミニズムとは何か？基礎と主要概念 | イマン・ゴルリズ",
+    it: "Che cos’è il Liminismo? Fondamenti e concetti | Iman Golriz",
+    az: "Liminizm nədir? | İman Golriz",
+    tr: "Liminizm nedir? | Iman Golriz",
+    ka: "რა არის ლიმინიზმი? | იმან გოლრიზი",
+    hy: "Ի՞նչ է Լիմինիզմը։ | Իման Գոլրիզ",
+    sv: "Vad är Liminism? | Iman Golriz"
+  };
 
   function validLanguage(value) {
     return LANGUAGES.includes(String(value || '').toLowerCase());
@@ -63,6 +81,9 @@
     const settings = options || {};
     document.documentElement.lang = active;
     document.documentElement.dir = RTL.has(active) ? 'rtl' : 'ltr';
+    if (window.location.pathname.replace(/\\/+$/, '') === '/liminism') {
+      document.title = LIMINISM_TITLES[active] || LIMINISM_TITLES.en;
+    }
     document.body.classList.remove(...LANGUAGES);
     document.body.classList.add(active);
 
