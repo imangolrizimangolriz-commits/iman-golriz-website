@@ -81,7 +81,7 @@
     const settings = options || {};
     document.documentElement.lang = active;
     document.documentElement.dir = RTL.has(active) ? 'rtl' : 'ltr';
-    if (window.location.pathname.replace(/\\/+$/, '') === '/liminism') {
+    if (window.location.pathname.replace(/\/+$/, '') === '/liminism') {
       document.title = LIMINISM_TITLES[active] || LIMINISM_TITLES.en;
     }
     document.body.classList.remove(...LANGUAGES);
