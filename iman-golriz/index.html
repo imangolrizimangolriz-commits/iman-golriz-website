@@ -3,6 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var supported = ['fa','en','ar','fr','es','ru','de','zh','ko','ja','it','az','tr','ka','hy','sv'];
+  var requested = new URLSearchParams(window.location.search).get('lang');
+  var saved = '';
+  try { saved = window.localStorage.getItem('imanGolrizLanguage') || ''; } catch (error) {}
+  var requestedCode = String(requested || '').toLowerCase();
+  var savedCode = String(saved || '').toLowerCase();
+  var language = supported.indexOf(requestedCode) >= 0
+    ? requestedCode
+    : (supported.indexOf(savedCode) >= 0 ? savedCode : 'en');
+  window.__imanInitialLanguage = language;
+  document.documentElement.lang = language;
+  document.documentElement.dir = (language === 'fa' || language === 'ar') ? 'rtl' : 'ltr';
+})();
+</script>
 <title>ایمان گلریز | هنرمند، پژوهشگر و بنیان‌گذار لیمینیسم</title>
 <meta name="description" content="زندگی‌نامه حرفه‌ای ایمان گلریز؛ هنرمند میان‌رشته‌ای، پژوهشگر هنر، نویسنده، نمایشنامه‌نویس، مدرس دانشگاه، کارگردان تئاتر و بنیان‌گذار مکتب لیمینیسم.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -25,7 +41,7 @@
 body.fa .content-fa,body.en .content-en,body.es .content-es,body.ru .content-ru,body.de .content-de,body.fr .content-fr,body.ar .content-ar,body.zh .content-zh,body.ko .content-ko,body.ja .content-ja,body.it .content-it,body.az .content-az,body.tr .content-tr,body.ka .content-ka,body.hy .content-hy,body.sv .content-sv{display:block!important}
 </style>
 </head>
-<body class="en"><div class="content-fa">
+<body class="en"><script>document.body.className = window.__imanInitialLanguage || "en";</script><div class="content-fa">
 <header><nav class="links"><a href="/">صفحه اصلی</a><a href="/liminism/">مکتب لیمینیسم</a><a href="/#books">کتاب‌ها</a><a href="/#research">پژوهش‌ها</a></nav></header>
 <main>
 <div class="eyebrow">IMAN GOLRIZ · ART · RESEARCH · THEATRE</div>
