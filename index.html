@@ -539,7 +539,11 @@ function setLanguage(language){
 }
 languageSelect.addEventListener('change',()=>setLanguage(languageSelect.value));
 const requestedLanguage=new URLSearchParams(location.search).get('lang');
-setLanguage(languageData[requestedLanguage]?requestedLanguage:'en');
+let savedLanguage='';
+try{savedLanguage=localStorage.getItem('imanGolrizLanguage')||'';}catch(e){}
+const initialLanguage=languageData[requestedLanguage]?requestedLanguage:(languageData[savedLanguage]?savedLanguage:'en');
+setLanguage(initialLanguage);
 </script>
+<script src="/language.js"></script>
 <script src="/assistant-widget.js" defer></script>
 </body></html>
